@@ -6,20 +6,39 @@ repositories {
     mavenCentral()
 }
 
+
 dependencies {
-    // Karate (JUnit 5 runner)
-    testImplementation 'io.karatelabs:karate-junit5:1.5.0'
-
-    // JUnit Platform (necesario para Gradle 9+)
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
+    testImplementation 'io.karatelabs:karate-junit5:1.5.0' 
+     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+      }
+// Configuración común para la task test
 test {
-     doFirst {
-        delete "target/karate-reports"
+    useJUnitPlatform()
+    doFirst {
+        delete "build/karate-reports"
     }
-     useJUnitPlatform()
-    systemProperty "karate.outputHtml", "target/karate-reports"
-    systemProperty "karate.outputCucumberJson", "target/karate-reports"
+    systemProperty "karate.outputHtml", "build/karate-reports"
+    systemProperty "karate.outputCucumberJson", "build/karate-reports"
 }
 
+// Task base que hereda la configuración de test
+task karateLocal(type: Test) {
+    group = 'verification'
+    description = 'Run Karate tests in LOCAL environment'
+    systemProperty "karate.env", "local"
 
+    // Hereda la configuración de la task test
+    useJUnitPlatform()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+}
+
+task karateDev(type: Test) {
+    group = 'verification'
+    description = 'Run Karate tests in DEV environment'
+    systemProperty "karate.env", "dev"
+
+    useJUnitPlatform()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+}

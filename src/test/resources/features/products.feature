@@ -1,11 +1,26 @@
 Feature: Products API tests
 
-Background:
-  * configure logPrettyResponse = true
-  * url 'https://automationexercise.com/api'
+  Background:
+    * url karate.get('baseUrl')
+  Scenario: Validate product list response
+    Given path 'productsList'
+    When method get
+    Then status 200
+    * print karate.pretty(response)
+    And match response.responseCode == 200
+    And match response.products != []
+    And match each response.products == 
+    """
+    {
+    id: '#number',
+    name: '#string',
+    price: '#string',
+    brand: '#string',
+    category: {
+      usertype: { usertype: '#string' },
+      category: '#string'
+    }
+    }
+    """
 
-Scenario: Validate product list structure and data
-  Given path 'productsList'
-  When method get
-  Then status 200
 

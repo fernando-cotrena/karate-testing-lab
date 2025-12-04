@@ -2,7 +2,7 @@ package com.karate.lab.runners;
 
 import com.intuit.karate.junit5.Karate;
 
-class ExampleRunner {
+class Runner {
 
     @Karate.Test
     Karate testAll() {

@@ -7,7 +7,7 @@ function fn() {
   
     if (env == 'local') {
       karate.log('Running in LOCAL environment');
-      return { baseUrl: 'http://localhost:8080' };
+      return { baseUrl: 'https://automationexercise.com/api/' };
     }
   
     if (env == 'dev') {
