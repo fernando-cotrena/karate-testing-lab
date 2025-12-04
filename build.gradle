@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Karate (JUnit 5 runner)
+    testImplementation 'io.karatelabs:karate-junit5:1.5.0'
+
+    // JUnit Platform (necesario para Gradle 9+)
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test {
+     doFirst {
+        delete "target/karate-reports"
+    }
+     useJUnitPlatform()
+    systemProperty "karate.outputHtml", "target/karate-reports"
+    systemProperty "karate.outputCucumberJson", "target/karate-reports"
+}
+
+

@@ -1,0 +1,67 @@
+# ===========================
+# Gradle
+# ===========================
+.gradle/
+build/
+
+# Wrapper logs
+gradle-app.setting
+**/gradle-app.setting
+
+# Local Gradle cache
+.gradle/
+
+# Ignore generated jar/war/zip files
+*.log
+*.class
+*.jar
+*.war
+*.ear
+
+# ===========================
+# Karate reports
+# ===========================
+target/
+**/karate-reports/
+*.html
+
+# ===========================
+# IDE files
+# ===========================
+# IntelliJ / IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# VSCode / VSCodium
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# ===========================
+# OS junk
+# ===========================
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Linux
+*~
+
+# ===========================
+# Node (por si usás tooling)
+# ===========================
+node_modules/
+
+# ===========================
+# Logs
+# ===========================
+*.log
